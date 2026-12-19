@@ -1,0 +1,33 @@
+@import "tailwindcss";
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6fa;color:#192139;font:15px/1.5 system-ui,sans-serif;--accent:#5344c8}
+main,header{width:min(1120px,92%);margin:auto;padding:28px 0}
+header,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #dadde5}
+.brand{font-size:23px;letter-spacing:-1px}
+.brand i{background:var(--accent);color:white;padding:3px 10px;border-radius:10px}
+h1,h2{letter-spacing:-.045em;line-height:1.1;font-weight:700;margin:16px 0}
+h1{font-size:clamp(32px,4vw,52px)}
+h2{font-size:24px}
+p,small{color:#61687b;margin:8px 0}
+button,input,select,textarea{font:inherit;padding:11px 15px;border-radius:10px;border:1px solid #d6dae4;background:white;color:inherit}
+button{cursor:pointer;background:var(--accent);color:white;border:0;font-weight:600}
+button:hover{filter:brightness(.91)}
+button:disabled{opacity:.55;cursor:wait}
+button.quiet{color:var(--accent);background:transparent}
+button.light{color:#22283c;background:#edf0f6}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{min-width:0;font-weight:400;max-width:100%}
+.panel,dialog{border:1px solid #e2e4ed;border-radius:20px;background:white;padding:28px;box-shadow:0 8px 30px #1b254409;color:inherit}
+dialog{width:min(480px,94vw);margin:auto;max-height:92dvh}
+dialog::backdrop{background:#0f152a70}
+form{display:grid;gap:16px}
+.welcome{display:grid;grid-template-columns:1fr minmax(320px,410px);gap:8%;align-items:center;min-height:94vh;max-width:980px}
+.welcome h1{margin-top:36px;font-size:clamp(38px,5vw,68px)}
+[role=alert],button.danger{color:#b02939}
+@media(max-width:740px){.welcome{grid-template-columns:1fr;gap:24px;align-content:center}.panel,dialog{padding:18px}}
+body{--accent:#234c40;background:#faf9f5;color:#202e29;overflow-wrap:anywhere}
+button{border-radius:30px}
+button.light{background:#e8eae4}
+button.product{width:100%;background:transparent;color:inherit;padding:0;text-align:left;border-radius:16px}
+h1{font-family:Georgia,serif;font-weight:400}
