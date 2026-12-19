@@ -31,3 +31,10 @@ button{border-radius:30px}
 button.light{background:#e8eae4}
 button.product{width:100%;background:transparent;color:inherit;padding:0;text-align:left;border-radius:16px}
 h1{font-family:Georgia,serif;font-weight:400}
+.demo{background:#e2ede4;text-align:center;color:#234c40;font-size:13px;padding:9px 16px}
+.receipt{border:1px solid #dce4dc;background:#fafbf7;border-radius:16px;padding:16px;margin:16px 0}
+.receipt small{display:block;margin:2px 0}
+.receipt .row{padding:9px 0}
+.receipt .total{border-top:1px solid #dce4dc;font-size:18px}
+.receipt span{font-size:14px;font-weight:600;color:#234c40}
+.checkout-actions{display:grid;gap:8px;margin-top:16px}

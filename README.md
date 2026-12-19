@@ -1,4 +1,6 @@
-# ShopSphere
+# ShopSphere · COD portfolio demo
+
+This local simulation records fictional orders only. No gateway, money collection, shipment, stock reservation or fulfillment is connected. Use fictional data only.
 
 Local URL after startup — http://127.0.0.1:4200
 
@@ -54,7 +56,7 @@ npm run admin -- shopper@example.com
 Reload after promotion. Use New product, choose an illustration, enter a whole
 rupee price, save, edit and remove the item. Check that an ordinary account has
 no editing controls. Removed products are archived and disappear from the catalog
-and cart on refresh. Seeding does not restore archived items.
+on refresh. Unavailable cart lines must be removed before checkout. Seeding does not restore archived items.
 
 ## API and scope
 
@@ -68,6 +70,52 @@ GET /api/me and POST /api/logout handle sessions. Sign in to access the catalog.
   sets an absolute quantity with a JSON body like {"qty":2} (1–99).
   DELETE /api/cart/:id removes a line. The ID is the product ID.
 - React, Tailwind CSS 4 and original inline SVG illustrations power the storefront.
-  MongoDB collections are users, products and carts. Products and prices are
-  fictional samples. The CV workflow ends at cart management. There is no
-  checkout, payment processing or order fulfillment.
+
+## Cash on delivery walkthrough
+
+1. Sign in with a local test account. Add two Weekenders and one Halo Mini to the cart.
+2. Select **Review COD checkout**. With the original sample prices, the total is
+   ₹9,030 (2 × ₹3,290 + ₹2,450). Prices are whole INR. No extra fees or taxes apply.
+3. Select **Place demo COD order** once. Check the confirmation, order number,
+   date, line items and **Payment pending** status. No payment details or
+   delivery address are requested. The saved cart should be empty.
+4. Open **My orders**. Reload, sign out and back in, and restart the app and
+   local database using the same data directory. The order should remain.
+   A different test account should have a separate order history.
+5. To test a stale review, change a product price from an admin account in
+   another browser profile before confirming. Refresh the cart and review again.
+   If the response was interrupted, check My orders before starting a new checkout.
+
+## Checkout API and storage
+
+All three routes run after the sign-in middleware. No user ID is accepted from
+the request body. For API writes the existing client sends X-App: ShopSphere.
+
+- GET /api/checkout reads the owner's cart and current active products. It
+  validates quantities (1–99), prices and line items and calculates the INR total.
+  The review key identifies this account, cart revision and priced items.
+- POST /api/orders accepts only {"key":"<review key>"}. The server repeats the
+  calculation and rejects missing items, extra fields, empty carts and stale
+  reviews. New orders return 201 with method COD and paymentStatus pending.
+  Retrying a completed review returns the same order (200). A concurrent
+  cart change may return 409. Refresh before proceeding.
+- GET /api/orders returns only the signed-in user's snapshots, newest first.
+  Catalog edits do not change previously recorded prices.
+
+MongoDB stores profiles in users, the catalog in products, and one shopping
+document per account. On first access the original carts records are copied
+into shopping and retained unchanged. Avoid running the old and new servers
+against the same database concurrently. Use a separate local development database.
+
+A revision check and one atomic document update save the order and clear the
+cart together on standalone MongoDB. Product prices are sampled at validation
+time. There is no catalog lock or inventory tracking. Embedded history is
+intended for small demo datasets and subject to MongoDB's document size limit.
+
+## Automated coverage
+
+Run node --test with no database, account, network or installed npm packages.
+Tests use an in-memory collection substitute and mock user identities. They
+cover pricing, invalid records, tampering, account separation, price changes,
+archived items, stale carts, retries, simultaneous submissions and history order.
+The manual checks above cover real browser, session and database behavior.

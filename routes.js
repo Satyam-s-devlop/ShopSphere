@@ -1,5 +1,6 @@
+import {registerCheckout} from './checkout.js'
 import {randomUUID} from 'node:crypto'
-import {product,quantity} from './rules.js'
+import {product} from './rules.js'
 const stock=[
   ['Arc One','Audio','Headphones',5490,'Over-ear headphones with soft cushions and a folding headband for everyday listening.'],
   ['Halo Mini','Desk','Lamp',2450,'A compact reading lamp with a warm diffuser and three brightness levels.'],
@@ -30,18 +31,5 @@ export async function register(api,db,auth){
       res.json(row)
     })
   }
-  api.get('/cart',async(req,res)=>{
-    const rows=await carts.find({owner:req.user.id}).toArray()
-    res.json(Object.fromEntries(rows.map(r=>[r.pid,r.qty])))
-  })
-  api.put('/cart/:id',async(req,res)=>{
-    const pid=req.params.id,qty=quantity(req.body.qty)
-    if(!await items.findOne({_id:pid,active:true})) return res.status(404).json({error:'Product unavailable. Refresh the catalog.'})
-    await carts.updateOne({owner:req.user.id,pid},{$set:{qty}},{upsert:true})
-    res.json({qty})
-  })
-  api.delete('/cart/:id',async(req,res)=>{
-    await carts.deleteOne({owner:req.user.id,pid:req.params.id})
-    res.json({qty:0})
-  })
+  registerCheckout(api,db,items,carts)
 }
